@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HelpDeskFlow | IT Support Workspace</title>
+    <meta
+      name="description"
+      content="HelpDeskFlow is a mock IT help desk and application support dashboard for ticket triage, SLA tracking, troubleshooting notes, and escalation workflow practice."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Workspace navigation">
+        <a href="#overview" class="brand" aria-label="HelpDeskFlow home">
+          <span class="brand-mark">HF</span>
+          <span>
+            <strong>HelpDeskFlow</strong>
+            <small>ITSM Support Desk</small>
+          </span>
+        </a>
+
+        <nav class="side-nav">
+          <a href="#overview" class="active">Overview</a>
+          <a href="#queue">Ticket Queue</a>
+          <a href="#incident">Incident Detail</a>
+          <a href="#knowledge">Knowledge Base</a>
+        </nav>
+
+        <div class="shift-card">
+          <span>Current Shift</span>
+          <strong>Tier 1 Support</strong>
+          <p>Monitor SLA risk, document troubleshooting, and escalate with clean notes.</p>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Support Operations Console</p>
+            <h1>Resolve user issues with clear triage and handoff.</h1>
+          </div>
+          <div class="topbar-actions">
+            <button type="button" class="ghost-btn" id="resetFilters">Reset</button>
+            <button type="button" class="primary-btn" id="simulateTicket">Simulate Ticket</button>
+          </div>
+        </header>
+
+        <section id="overview" class="metrics-grid" aria-label="Ticket metrics">
+          <article class="metric-card">
+            <span>Open Tickets</span>
+            <strong id="openCount">0</strong>
+            <small>Across help desk and app support</small>
+          </article>
+          <article class="metric-card warning">
+            <span>SLA Risk</span>
+            <strong id="slaRiskCount">0</strong>
+            <small>Needs attention before breach</small>
+          </article>
+          <article class="metric-card">
+            <span>Avg Response</span>
+            <strong>18m</strong>
+            <small>Target under 30 minutes</small>
+          </article>
+          <article class="metric-card success">
+            <span>Resolved Today</span>
+            <strong>9</strong>
+            <small>Includes password and access issues</small>
+          </article>
+        </section>
+
+        <section class="workbench" aria-label="Help desk workspace">
+          <div id="queue" class="queue-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Ticket Queue</p>
+                <h2>Active Work</h2>
+              </div>
+              <label class="search-control">
+                <span>Search</span>
+                <input id="ticketSearch" type="search" placeholder="User, system, issue..." />
+              </label>
+            </div>
+
+            <div class="filter-row" aria-label="Ticket filters">
+              <button type="button" class="filter-chip active" data-filter="all">All</button>
+              <button type="button" class="filter-chip" data-filter="Help Desk">Help Desk</button>
+              <button type="button" class="filter-chip" data-filter="Application">Application</button>
+              <button type="button" class="filter-chip" data-filter="SLA Risk">SLA Risk</button>
+              <button type="button" class="filter-chip" data-filter="Escalated">Escalated</button>
+            </div>
+
+            <div class="ticket-list" id="ticketList" aria-live="polite"></div>
+          </div>
+
+          <article id="incident" class="detail-panel" aria-live="polite">
+            <div class="detail-top">
+              <div>
+                <p class="ticket-id" id="ticketId">HD-000</p>
+                <h2 id="ticketTitle">Select a ticket</h2>
+              </div>
+              <span class="status-pill" id="ticketStatus">Waiting</span>
+            </div>
+
+            <div class="detail-grid">
+              <div>
+                <span>Requester</span>
+                <strong id="requester">-</strong>
+              </div>
+              <div>
+                <span>System</span>
+                <strong id="systemName">-</strong>
+              </div>
+              <div>
+                <span>Priority</span>
+                <strong id="priority">-</strong>
+              </div>
+              <div>
+                <span>SLA</span>
+                <strong id="sla">-</strong>
+              </div>
+            </div>
+
+            <div class="detail-section">
+              <h3>Support Summary</h3>
+              <p id="summary">Choose a ticket from the queue to review the support workflow.</p>
+            </div>
+
+            <div class="detail-section">
+              <h3>Troubleshooting Path</h3>
+              <ol class="timeline" id="timeline"></ol>
+            </div>
+
+            <div class="detail-section split-section">
+              <div>
+                <h3>Escalation Note</h3>
+                <p id="escalationNote">No escalation selected.</p>
+              </div>
+              <div>
+                <h3>Suggested Resolution</h3>
+                <p id="resolution">No resolution selected.</p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section id="knowledge" class="knowledge-layout">
+          <div>
+            <p class="eyebrow">Knowledge Base</p>
+            <h2>Common Fixes</h2>
+          </div>
+          <div class="kb-grid">
+            <article>
+              <span>KB-104</span>
+              <h3>VPN connects but internal apps fail</h3>
+              <p>Check DNS, split tunnel settings, mapped drives, and conditional access policy.</p>
+            </article>
+            <article>
+              <span>KB-118</span>
+              <h3>Account lockout loop</h3>
+              <p>Review cached credentials, mobile mail clients, service accounts, and failed sign-in logs.</p>
+            </article>
+            <article>
+              <span>KB-127</span>
+              <h3>Application error after role change</h3>
+              <p>Validate permissions, clear stale session state, and confirm the user role sync completed.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
